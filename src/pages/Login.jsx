@@ -6,11 +6,12 @@ const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
+const SOCKET_SERVER_URL = "https://videocallbackend-production-3e12.up.railway.app/";
 
   const handleLogin = async e => {
     e.preventDefault();
     try {
-      const { data } = await axios.post("http://localhost:5000/api/auth/login", { email, password });
+      const { data } = await axios.post(`${SOCKET_SERVER_URL}api/auth/login`, { email, password });
       localStorage.setItem("token", data.token);
       localStorage.setItem("username", data.username);
       navigate("/dashboard");

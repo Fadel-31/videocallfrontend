@@ -5,7 +5,7 @@ import axios from "axios";
 import ChatBox from "../components/ChatBox";
 import ParticipantList from "../components/ParticipantList";
 
-const SOCKET_SERVER_URL = "http://localhost:5000";
+const SOCKET_SERVER_URL = "https://videocallbackend-production-3e12.up.railway.app/";
 
 const Room = () => {
   const [username, setUsername] = useState("");
@@ -27,7 +27,7 @@ const Room = () => {
       if (!token) return;
 
       try {
-        const { data } = await axios.get("http://localhost:5000/api/auth/me", {
+        const { data } = await axios.get(`${SOCKET_SERVER_URL}api/auth/me`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         setUsername(data.username);
