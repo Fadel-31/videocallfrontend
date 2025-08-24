@@ -49,15 +49,22 @@ const Room = () => {
     let mounted = true;
 
     const init = async () => {
-      let userStream = null;
-      try {
-        userStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
-        if (!mounted) return;
-        setStream(userStream);
-        if (localVideoRef.current) localVideoRef.current.srcObject = userStream;
-      } catch {
-        console.warn("No camera/microphone detected.");
-      }
+     let userStream = null;
+try {
+  userStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+  if (!mounted) return;
+
+  setStream(userStream);
+
+  if (localVideoRef.current) {
+    localVideoRef.current.srcObject = userStream;
+    await localVideoRef.current.play(); // force playback
+  }
+} catch (err) {
+  console.warn("No camera/microphone detected.", err);
+}
+
+
 
       // Join room with fetched username
       socket.emit("join-room", { roomId, username });
